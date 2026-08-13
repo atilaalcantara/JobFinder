@@ -1,0 +1,37 @@
+{
+    "target": {
+        "roles": [
+            "Backend Developer",
+            ".NET Developer",
+            "Backend Engineer"
+        ],
+        "seniorities": [
+            "mid"
+        ]
+    },
+    "experience": {
+        "years": 2
+    },
+    "skills": {
+        "strong": [
+            "C#",
+            ".NET",
+            "ASP.NET Core",
+            "REST APIs"
+        ],
+        "experienced": [
+            "PostgreSQL",
+            "MongoDB",
+            "Redis",
+            "Docker",
+            "Kubernetes",
+            "Kafka"
+        ],
+        "familiar": [
+            "Angular"
+        ]
+    },
+    "preferences": {
+        "remotePreferred": true
+    }
+}

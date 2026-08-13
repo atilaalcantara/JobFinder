@@ -1,0 +1,148 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "JobFinder: Telegram only (Development)",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/src/JobFinder.Worker"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_ENVIRONMENT": "Development",
+          "Telegram__Enabled": "true",
+          "Processing__RunOnStartup": "false",
+          "RunDiscoveryOnStartup": "false"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "JobFinder: Discovery only (Telegram off)",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/src/JobFinder.Worker"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_ENVIRONMENT": "Development",
+          "Telegram__Enabled": "false",
+          "Processing__RunOnStartup": "false",
+          "RunDiscoveryOnStartup": "true"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "JobFinder: Processing pipeline (Telegram off)",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/src/JobFinder.Worker"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_ENVIRONMENT": "Development",
+          "Telegram__Enabled": "false",
+          "Processing__RunOnStartup": "true",
+          "RunDiscoveryOnStartup": "false"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "JobFinder: Real end-to-end (Discovery + Telegram, max 10)",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/src/JobFinder.Worker"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_ENVIRONMENT": "Development",
+          "Telegram__Enabled": "true",
+          "Processing__RunOnStartup": "true",
+          "Processing__MaxNotificationsPerRun": "10",
+          "RunDiscoveryOnStartup": "true"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "JobFinder: Daily schedule (06:00 São Paulo)",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/src/JobFinder.Worker"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_ENVIRONMENT": "Development",
+          "Telegram__Enabled": "true",
+          "Processing__RunOnStartup": "false",
+          "RunDiscoveryOnStartup": "false",
+          "Scheduling__Enabled": "true",
+          "Scheduling__TimeZoneId": "America/Sao_Paulo",
+          "Scheduling__DailyRunAt": "06:00"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "JobFinder: Renew LinkedIn login on thorin",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/linkedin-login-thorin.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

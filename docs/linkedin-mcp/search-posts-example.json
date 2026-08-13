@@ -1,0 +1,89 @@
+{
+    "_meta": {
+        "note": "Exemplo SANITIZADO. Nomes reais de pessoas/empresas foram substituídos por placeholders (Jane Recruiter, Example Corp, etc). A ESTRUTURA (chaves, formato de URLs, presença/ausência de campos) reflete exatamente o que o MCP retornou em testes reais executados em 2026-08-12 contra o tool `search_posts`.",
+        "tool": "search_posts",
+        "calls_executed": [
+            {
+                "keywords": ".NET Backend hiring",
+                "date_posted": "past-week",
+                "max_pages": 1
+            },
+            {
+                "keywords": "C# Backend Developer remoto",
+                "max_pages": 1
+            }
+        ]
+    },
+    "url": "https://www.linkedin.com/search/results/content/?keywords=.NET+Backend+hiring&origin=FACETED_SEARCH&datePosted=%5B%22past-week%22%5D",
+    "sections": {
+        "search_results": "Publicação no feed\n\nJane Recruiter\n\n \n • 3º e +\n\nBusiness Manager at Example Corp\n\nAgende uma reunião\n\n9 h • \n\nSeguir\n\n🚨 Calling all Backend Experts! 🇵🇹\n\nI'm hiring a Lead Backend Developer!\n\n💻 .NET / Java / Go / Rust\n🚀 Kafka, Kubernetes & distributed systems\n📍 Portugal | Hybrid\n\nTechnology-agnostic? Love ownership? \n📩 DM me!\n… mais\n\nExibir tradução\n\n Lead Backend Developer \n Lead Backend Developer \n\nExample Corp (part of Network EMEA)\n\nLisboa, Portugal (Híbrido)\n\nVer vaga\n\nAvaliando candidaturas\n\n1 reação\n1\n\nGostar\nComentar\nCompartilhar\nEnviar\nPublicação no feed\n\nAcmeTalent\n\n \n\n8 h • \n\nSeguir\n\nWe're #hiring a new Backend Software Engineer (.NET / C# / APIs / Cloud). Apply today or share this post with your network.\n\nExibir tradução\n\nBackend Software Engineer (.NET / C# / APIs / Cloud) (Vaga verificada)\nBackend Software Engineer (.NET / C# / APIs / Cloud) \n\nAcmeTalent\n\nSofia (Híbrido)\n\nVer vaga\n\nAvaliando candidaturas\n\n2 reações\n2\n\nGostar\nComentar\nCompartilhar\nEnviar\nPublicação no feed\n\nAlex Talent\n\n \n • 3º e +\n\nIT Recruiter - Talent Acquisition and HR Executive\n\n1 d • \n\nSeguir\n\n🚀 We're Hiring: Backend Developer | Remote\nWe're looking for a Backend Developer to join our team!\n\nYou don't have to be a C#/.NET expert to apply — if you have strong backend experience in C#, Java, or TypeScript (Node.js) and are excited to learn .NET, we'd love to hear from you.\n\n🔹 2+ years of professional software development experience\n🔹 Strong backend/API development skills\n\n📩 Interested? Apply here: https://lnkd.in/AbCdEfGh\n\n#Hiring #BackendDeveloper #SoftwareEngineer #DotNet #CSharp\n… mais\n\nExibir tradução\n\nBackend Developer \n\nExampleSoft Pte Ltd\n\nRemote\n\nVer vaga\n\n13 reações\n13\n\n1 comentário\n1 comentário\n\nGostar\nComentar\nCompartilhar\nEnviar\n\nCarregar mais",
+        "_field_notes": {
+            "structure": "String única (texto scraped bruto, com quebras \\n) contendo TODOS os posts concatenados. NÃO há um array estruturado de objetos 'post'. Cada post é delimitado apenas pelo padrão textual 'Publicação no feed' seguido de nome do autor.",
+            "per_post_fields_embedded_in_text_but_not_structured": [
+                "autor.nome (ex: 'Jane Recruiter')",
+                "autor.headline/cargo (ex: 'Business Manager at Example Corp')",
+                "autor.connection_degree (ex: '3º e +' = 3rd-degree+)",
+                "timestamp relativo, sem ISO date (ex: '9 h', '8 h', '1 d', '3 sem')",
+                "texto completo do post (incluindo emojis, hashtags, links crus)",
+                "job card embutido quando o post referencia uma vaga formal do LinkedIn (título, empresa, localização, modalidade, 'Ver vaga')",
+                "contadores de engajamento (reações, comentários, compartilhamentos) como texto solto"
+            ],
+            "external_links_observed_in_raw_text": [
+                "https://lnkd.in/AbCdEfGh (link de apply encurtado, redireciona para site externo — precisa HTTP fetch para resolver)",
+                "Em outro teste real: e-mail de contato direto no corpo do post (ex.: 'Envie seu currículo para o email XXXXX@gmail.com') — quando presente, é texto livre, não um campo estruturado"
+            ]
+        }
+    },
+    "job_ids": null,
+    "references": {
+        "search_results": [
+            {
+                "kind": "person",
+                "url": "/in/jane-recruiter-example/",
+                "text": "Jane Recruiter",
+                "context": "search result"
+            },
+            {
+                "kind": "job",
+                "url": "/jobs/view/1000000001/",
+                "text": "Ver vaga",
+                "context": "job result"
+            },
+            {
+                "kind": "company",
+                "url": "/company/acmetalent/",
+                "text": "AcmeTalent",
+                "context": "search result"
+            },
+            {
+                "kind": "job",
+                "url": "/jobs/view/1000000002/",
+                "text": "Ver vaga",
+                "context": "job result"
+            },
+            {
+                "kind": "person",
+                "url": "/in/alex-talent-example/",
+                "text": "Alex Talent",
+                "context": "search result"
+            },
+            {
+                "kind": "job",
+                "url": "/jobs/view/1000000003/",
+                "text": "Backend Developer ExampleSoft Pte Ltd Remote Ver vaga",
+                "context": "job result"
+            }
+        ],
+        "_field_notes": {
+            "kind_values_observed": [
+                "person",
+                "job",
+                "company"
+            ],
+            "url_format": "SEMPRE relativo ao domínio linkedin.com (ex: '/in/{username}/', '/company/{slug}/', '/jobs/view/{job_id}/'). Nunca absoluto.",
+            "limitation": "NÃO há vínculo explícito (por índice/id) entre uma referência e o post específico de onde ela veio dentro do array. A correlação precisa ser inferida pela ORDEM de aparição no texto vs. ordem no array (best-effort, não garantido pelo schema).",
+            "no_post_permalink": "NENHUMA referência do tipo 'post' com URL de permalink (ex: /feed/update/urn:li:activity:.../) foi observada. Não há identificador único de post exposto.",
+            "no_external_kind": "Links externos crus (lnkd.in, t.me, sites de empresas) presentes no TEXTO não aparecem como entradas em 'references' — só os links internos do LinkedIn (pessoa/empresa/vaga) com <a href> são capturados."
+        }
+    }
+}

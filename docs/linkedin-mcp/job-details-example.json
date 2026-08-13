@@ -1,0 +1,58 @@
+{
+    "_meta": {
+        "note": "Exemplo SANITIZADO. Nome real da empresa foi substituído por placeholder. A ESTRUTURA reflete exatamente o retorno real do tool `get_job_details` em teste executado em 2026-08-12, para um job_id obtido via search_jobs.",
+        "tool": "get_job_details",
+        "call_executed": {
+            "job_id": "1100000001"
+        },
+        "important_finding": "job_id DEVE ser enviado como STRING mesmo sendo puramente numérico. Enviar como inteiro (ex: 1100000001) causa erro de validação Pydantic ('Input should be a valid string')."
+    },
+    "url": "https://www.linkedin.com/jobs/view/1100000001/",
+    "sections": {
+        "job_posting": "ExampleBank\n\nDesenvolvedor Backend .NET PL\n\nBelo Horizonte, Minas Gerais, Brasil  · há 1 semana · Mais de 100 pessoas clicaram em Candidate-se\n\nPromovida por quem está contratando · Respostas gerenciadas fora do LinkedIn\n\nRemoto\nTempo integral\n2 de 2 competências correspondem\nCandidatar-se\nSalvar\n\nSobre a vaga\n\nSobre a ExampleBank\n\n[texto institucional sobre a empresa...]\n\nResponsabilidades e atribuições\n\nDesenvolver e manter aplicações utilizando .NET (C#);\nParticipar da análise técnica, desenvolvimento e correção de funcionalidades;\nConsumir e integrar APIs e serviços externos;\n\nRequisitos e qualificações\n\nConhecimento em C#/.NET, incluindo conceitos de gerenciamento de memória (Stack vs. Heap);\nNoções de concorrência e programação assíncrona (async/await, Thread vs Task);\nConhecimento dos princípios SOLID e Orientação a Objetos;\nConhecimento em testes unitários (xUnit, NUnit ou similares);\n\nJornada de trabalho: Remoto\n\nNossos benefícios:\n🍽️ Vale refeição; 🛒 Vale alimentação; ⚕️ Assistência médica; 🦷 Assistência odontológica; 🚀 Previdência Privada; ...\n\n… mais\n\nAtive um alerta para vagas semelhantes\n\nAcesse estatísticas de contratação em ExampleBank\n\n[gráfico interativo de crescimento de headcount]\n\nNível de formação acadêmica do candidato\n\n38%\ntem um Bacharelado\n\nNível de experiência do candidato\n\n78%\nCandidatos com nível de experiência Iniciante",
+        "_field_notes": {
+            "structure": "Texto único (não estruturado por campo). Título, empresa e localização aparecem nas primeiras linhas em um padrão fixo: Empresa / Título / Localização · recência · contador de cliques.",
+            "fields_present_as_free_text": [
+                "título da vaga",
+                "empresa (nome, sem URN direto aqui — URN só aparece via get_company_profile)",
+                "localização completa (cidade, estado, país)",
+                "timestamp relativo ('há 1 semana'), sem data ISO",
+                "contador 'N pessoas clicaram em Candidate-se' (proxy de volume de candidaturas, não é 'applicant count' exato)",
+                "modalidade de trabalho (Remoto/Híbrido/Presencial) — texto solto, não campo estruturado",
+                "tipo de emprego (Tempo integral/Meio período/etc.) — texto solto",
+                "descrição completa da vaga (responsabilidades, requisitos) — texto corrido, sem separação estruturada entre 'requirements' / 'qualifications' / 'responsibilities' (apenas títulos de seção dentro do texto livre, quando o anunciante os usa)",
+                "benefícios (quando o anunciante lista) — texto livre",
+                "estatísticas agregadas da empresa (crescimento de headcount, nível de formação dos candidatos, nível de experiência dos candidatos) — dados de analytics do LinkedIn, texto/gráfico solto, não estruturado",
+                "salário — SÓ aparece como texto livre quando o anunciante opta por publicá-lo (não observado neste exemplo específico, mas confirmado em outra vaga real durante o spike)"
+            ],
+            "fields_confirmed_not_present": [
+                "APPLY URL EXTERNA: a mensagem 'Respostas gerenciadas fora do LinkedIn' indica que existe um fluxo de candidatura externo, mas a URL de destino do botão 'Candidatar-se' NÃO é exposta no HTML/texto capturado pela tool — o botão não é clicado nem seu href é lido.",
+                "seniority como campo estruturado (aparece apenas embutido no título, ex: 'PL' = Pleno)",
+                "employment_type como enum estruturado (aparece só como texto 'Tempo integral')",
+                "workplace_type como enum estruturado (aparece só como texto 'Remoto')",
+                "recruiter/hiring team nomeado (não presente nesta vaga; em outras vagas do search_jobs observamos um card 'Conheça a equipe de contratação' com nome de uma pessoa, mas SEM link de contato direto além do perfil)",
+                "skills como lista estruturada (aparece como frase solta 'N de M competências correspondem', sem listar quais)",
+                "applicant count exato (só o proxy 'mais de 100 pessoas clicaram em Candidate-se')"
+            ]
+        }
+    },
+    "references": {
+        "job_posting": [
+            {
+                "kind": "company",
+                "url": "/company/examplebank/",
+                "text": "ExampleBank",
+                "context": "job posting"
+            },
+            {
+                "kind": "job",
+                "url": "/jobs/view/1100000001/",
+                "text": "2 de 2 competências correspondem",
+                "context": "job posting"
+            }
+        ],
+        "_field_notes": {
+            "limitation": "references aqui só contém o link da própria empresa e um self-link da vaga. NENHUMA URL de candidatura (interna ou externa) é exposta como referência."
+        }
+    }
+}

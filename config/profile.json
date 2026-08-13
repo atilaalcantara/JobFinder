@@ -1,0 +1,57 @@
+{
+  "target": {
+    "roles": [
+      "Backend Developer",
+      ".NET Developer",
+      "Backend Engineer",
+      "Backend Software Engineer",
+      "Software Engineer",
+      "Full Stack Developer"
+    ],
+    "seniorities": [
+      "mid"
+    ]
+  },
+  "experience": {
+    "years": 3
+  },
+  "skills": {
+    "strong": [
+      "C#",
+      ".NET",
+      "ASP.NET Core",
+      "REST APIs",
+      "Microservices",
+      "SQL Server",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
+      "Docker"
+    ],
+    "experienced": [
+      "Kubernetes",
+      "AKS",
+      "Azure",
+      "CI/CD",
+      "GitHub Actions",
+      "Azure DevOps",
+      "Clean Architecture",
+      "DDD",
+      "SOLID",
+      "Distributed Systems",
+      "Event-Driven Architecture",
+      "Entity Framework Core",
+      "Kafka"
+    ],
+    "familiar": [
+      "Angular",
+      "React",
+      "TypeScript",
+      "Python"
+    ]
+  },
+  "preferences": {
+    "remotePreferred": true,
+    "maximumJobSeniority": "mid"
+  }
+}

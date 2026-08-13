@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.git/
+.vscode/
+.env
+.env.*
+secrets/
+data/
+*.db
+*.db-shm
+*.db-wal
+docs.zip
+README.md

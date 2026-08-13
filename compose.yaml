@@ -1,0 +1,82 @@
+name: jobfinder
+
+services:
+  linkedin-mcp:
+    image: stickerdaniel/linkedin-mcp-server:latest
+    container_name: linkedin-mcp
+    restart: unless-stopped
+    command:
+      - --transport
+      - streamable-http
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --path
+      - /mcp
+      - --timeout
+      - "15000"
+      - --tool-timeout
+      - "300"
+      - --browser-idle-timeout
+      - "900"
+      - --log-level
+      - WARNING
+    environment:
+      FASTMCP_HTTP_ALLOWED_HOSTS: '["linkedin-mcp","linkedin-mcp:8080","localhost","127.0.0.1"]'
+    volumes:
+      - ${LINKEDIN_SESSION_PATH:-./linkedin-session}:/home/pwuser/.linkedin-mcp
+    ports:
+      - "127.0.0.1:6080:6080"
+    expose:
+      - "8080"
+    shm_size: 1gb
+    cpus: 1.25
+    mem_limit: 2560m
+    mem_reservation: 1024m
+    pids_limit: 512
+    logging: &production-logging
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "5"
+    networks:
+      - jobfinder-net
+
+  jobfinder:
+    image: jobfinder:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jobfinder
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - linkedin-mcp
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      TZ: America/Sao_Paulo
+      Secrets__Directory: /run/secrets
+      Telegram__AllowedUserId: "${TELEGRAM_ALLOWED_USER_ID}"
+    secrets:
+      - source: telegram_bot_token
+        target: Telegram__BotToken
+    volumes:
+      - ./data:/app/data
+      - ./config/profile.json:/app/config/profile.json:ro
+    cpus: 0.75
+    mem_limit: 768m
+    mem_reservation: 256m
+    pids_limit: 128
+    logging: *production-logging
+    networks:
+      - jobfinder-net
+
+secrets:
+  telegram_bot_token:
+    file: ./secrets/telegram_bot_token
+
+networks:
+  jobfinder-net:
+    name: jobfinder-net
+    external: true

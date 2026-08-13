@@ -1,0 +1,90 @@
+# .NET build output
+**/bin/
+**/obj/
+artifacts/
+out/
+publish/
+*.dll
+*.exe
+*.pdb
+*.deps.json
+*.runtimeconfig.dev.json
+
+# Test and coverage output
+TestResults/
+coverage/
+coverage.*
+*.coverage
+*.coveragexml
+*.trx
+
+# NuGet and local tools
+packages/
+*.nupkg
+*.snupkg
+.config/dotnet-tools.json.user
+
+# IDE and editor state (shared VS Code tasks/configuration remain versioned)
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# Runtime databases and operational state
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+operational-alerts.state
+data/
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+secrets/
+*.secrets.json
+secrets.json
+appsettings.*.local.json
+
+# LinkedIn MCP authentication and browser state
+.linkedin-mcp/
+linkedin-session/
+cookies.json
+source-state.json
+patchright-browsers/
+trace-runs/
+
+# Private keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Logs, temporary files, and archives
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Operating-system metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Keep the sanitized MCP contract fixtures in source control
+!docs/linkedin-mcp/*.json

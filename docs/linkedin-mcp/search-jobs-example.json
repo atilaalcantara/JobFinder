@@ -1,0 +1,101 @@
+{
+    "_meta": {
+        "note": "Exemplo SANITIZADO. Nomes reais de empresas/pessoas foram substituídos por placeholders. A ESTRUTURA reflete exatamente o retorno real do tool `search_jobs` em teste executado em 2026-08-12.",
+        "tool": "search_jobs",
+        "call_executed": {
+            "keywords": ".NET Backend Developer",
+            "location": "Brasil",
+            "max_pages": 1,
+            "work_type": "remote",
+            "experience_level": "mid_senior"
+        },
+        "observed_url_built_by_tool": "https://www.linkedin.com/jobs/search/?keywords=.NET+Backend+Developer&location=Brasil&f_E=4&f_WT=2",
+        "important_finding": "O campo top-level 'job_ids' veio como lista VAZIA ([]) nesta chamada, MESMO havendo uma vaga claramente presente no texto e em 'references' (kind='job'). Ou seja, 'job_ids' não é confiável isoladamente — é necessário também extrair IDs via regex de references[].url no padrão /jobs/view/(\\d+)/ como fallback."
+    },
+    "url": "https://www.linkedin.com/jobs/search/?keywords=.NET+Backend+Developer&location=Brasil&f_E=4&f_WT=2",
+    "sections": {
+        "search_results": "99 + resultados\n\nBrasil\n\nComo é feita a classificação das vagas promovidas\n\nC#/.NET Developer (Vaga verificada)\nC#/.NET Developer \n\nExampleCorp\n\nBrasil (Remoto)\n\nVisto\n\n · \n\nAnunciada há 2 semanas\nhá 2 semanas\n\n · \n\nCandidatura simplificada\n\nDesenvolvedor Backend .NET PL\nDesenvolvedor Backend .NET PL\n\nExampleBank\n\nBelo Horizonte, MG (Remoto)\n\n7 ex-funcionários da empresa trabalham aqui\n\nVisto\n\n · \n\nAnunciada há 1 semana\nhá 1 semana\n\nSoftware Engineer \n\nExampleFinance\n\nBrasil (Remoto)\n\nR$ 16K/month - R$ 22K/month\n\nAvaliando candidaturas\n\nCandidatou-se\n\n · \n\nAnunciada há 2 dias\nhá 2 dias\n\n · \n\nCandidatura simplificada\n\nC# Developer Master, Brazil \n\nExampleConsulting\n\nBrasil (Remoto)\n\n2 conexões trabalham aqui\n\nAnunciada há 2 semanas\nhá 2 semanas\n\n · \n\nCandidatura simplificada\n\nCarregar mais",
+        "_field_notes": {
+            "structure": "Mesma limitação do search_posts: texto único concatenado, sem array estruturado por vaga. Cada 'card' de vaga é delimitado pelo padrão textual (título repetido 2x, empresa, localização, badges).",
+            "fields_embedded_in_text_but_not_structured": [
+                "título da vaga (duplicado no texto)",
+                "empresa",
+                "localização + modalidade entre parênteses (Remoto/Híbrido/Presencial)",
+                "faixa salarial, QUANDO o anunciante optou por exibi-la publicamente (ex: 'R$ 16K/month - R$ 22K/month') — não é um campo garantido, aparece só quando presente na vaga",
+                "badge 'Vaga verificada' quando aplicável",
+                "'Candidatura simplificada' = Easy Apply (correlaciona com o filtro easy_apply, mas só como texto)",
+                "timestamp relativo (ex: 'há 1 semana'), sem data ISO",
+                "contadores sociais tipo 'N ex-funcionários da empresa trabalham aqui' / 'N conexões trabalham aqui'",
+                "status da candidatura do usuário autenticado quando já se candidatou (ex: 'Candidatou-se')"
+            ]
+        }
+    },
+    "job_ids": [],
+    "references": {
+        "search_results": [
+            {
+                "kind": "job",
+                "url": "/jobs/view/1100000001/",
+                "text": "Desenvolvedor Backend .NET PL",
+                "context": "job result"
+            },
+            {
+                "kind": "company",
+                "url": "/company/examplebank/",
+                "text": "ExampleBank 184.979 seguidores",
+                "context": "search result"
+            },
+            {
+                "kind": "person",
+                "url": "/in/example-person-one/",
+                "text": "Example Person One",
+                "context": "search result"
+            },
+            {
+                "kind": "person",
+                "url": "/in/example-person-two/",
+                "text": "Example Person Two",
+                "context": "search result"
+            }
+        ],
+        "_field_notes": {
+            "job_id_extraction": "job_id numérico deve ser extraído do padrão '/jobs/view/{id}/' presente em references[].url quando kind == 'job'. Este ID é o mesmo formato esperado pelo parâmetro job_id (string) de get_job_details.",
+            "no_apply_url_here": "Nenhuma URL de candidatura (interna ou externa) aparece nos resultados de busca — apenas o link para a página da vaga no próprio LinkedIn."
+        }
+    },
+    "parameters_reference": {
+        "job_type_enum": [
+            "full_time",
+            "part_time",
+            "contract",
+            "temporary",
+            "volunteer",
+            "internship",
+            "other"
+        ],
+        "experience_level_enum": [
+            "internship",
+            "entry",
+            "associate",
+            "mid_senior",
+            "director",
+            "executive"
+        ],
+        "work_type_enum": [
+            "on_site",
+            "remote",
+            "hybrid"
+        ],
+        "date_posted_enum": [
+            "past_hour",
+            "past_24_hours",
+            "past_week",
+            "past_month"
+        ],
+        "sort_by_enum": [
+            "date",
+            "relevance"
+        ],
+        "note": "Todos esses filtros são aceitos como parâmetros de entrada e resultam em query params reais na URL construída (confirmado: f_E, f_WT, etc. vistos na 'url' de retorno)."
+    }
+}

@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.11" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\JobFinder.Domain\JobFinder.Domain.csproj" />
+    <ProjectReference Include="..\..\src\JobFinder.Application\JobFinder.Application.csproj" />
+    <ProjectReference Include="..\..\src\JobFinder.Infrastructure\JobFinder.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Fixtures reais e sanitizadas do spike de contrato do LinkedIn MCP (fonte única de verdade). -->
+    <Content Include="..\..\docs\linkedin-mcp\search-posts-example.json" Link="Fixtures\search-posts-example.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\docs\linkedin-mcp\search-jobs-example.json" Link="Fixtures\search-jobs-example.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\docs\linkedin-mcp\job-details-example.json" Link="Fixtures\job-details-example.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
